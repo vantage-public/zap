@@ -10,7 +10,7 @@ columns:
   parent.name: { type: string, label: Reports to }
   head: { type: string, label: Head, references: { table: employee, kind: has_one, name: head } }
   head.name: { type: string, label: Head }
-  rank: { type: int, label: Order, flags: [hidden] }
+  rank: { type: int, label: Order }
   budget: { type: int, label: Annual budget, unit: { currency: "$", minor_units: true } }
   # Own figures (this department only); the tree page totals them per branch.
   headcount: { type: int, label: Headcount, expr: 'surreal::expr("count(<~employee[WHERE status != ''terminated''])")' }

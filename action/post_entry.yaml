@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/journal.yaml and the web admin.
+kind: script
+table: journal_entry
+label: Post entry
+icon: ClipboardCheck
+when: 'row.status == "draft"'
+body: |
+  if !row.balanced { fail("Debits and credits don't match yet"); }
+  row.status = "posted";
+  row.flash();
+  notify(row.number + " posted to the ledger");

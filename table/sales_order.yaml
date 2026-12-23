@@ -8,10 +8,10 @@ columns:
   customer: { type: string, label: Customer, flags: [mandatory], references: { table: customer, kind: has_one, name: customer } }
   customer.name: { type: string, label: Customer }
   customer_ref: { type: string, label: Customer PO, flags: [searchable] }
-  order_date: { type: date, label: Ordered }
-  requested_on: { type: date, label: Requested delivery }
+  order_date: { type: timestamp, label: Ordered }
+  requested_on: { type: timestamp, label: Requested delivery }
   # Set by the database when the order ships (so_ship event); kept out of forms.
-  shipped_on: { type: date, label: Shipped, flags: [calculated] }
+  shipped_on: { type: timestamp, label: Shipped, flags: [calculated] }
   status: { type: string, label: Status, enum: [draft, confirmed, shipped, cancelled] }
   warehouse: { type: string, label: Ship from, references: { table: warehouse, kind: has_one, name: warehouse } }
   warehouse.name: { type: string, label: Ship from }
@@ -24,7 +24,7 @@ columns:
              expr: 'surreal::expr("IF status != ''shipped'' THEN '''' ELSE IF count(<~invoice[WHERE status != ''void'']) > 0 THEN ''invoiced'' ELSE ''to_invoice'' END")' }
   # Template-readable aliases for dashboard feeds (dotted names aren't template variables);
   # customer_name is also what the web admin sorts by (a dotted column can't be ordered by).
-  customer_name: { type: string, flags: [hidden], expr: 'surreal::expr("customer.name")' }
+  customer_name: { type: string, expr: 'surreal::expr("customer.name")' }
   total_display: { type: string, flags: [hidden], expr: 'surreal::expr("fn::usd(math::sum(<~sales_order_line.amount))")' }
   deps_last_updated: { type: timestamp, flags: [hidden] }
 references:

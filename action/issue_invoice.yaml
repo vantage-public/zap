@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/invoices.yaml and the web admin.
+kind: script
+table: invoice
+label: Issue invoice
+icon: Send
+when: 'row.status == "draft"'
+body: |
+  row.status = "issued";
+  row.flash();
+  notify(row.number + " issued and booked to receivables");

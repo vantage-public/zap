@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/bills.yaml and the web admin.
+kind: script
+table: bill
+label: Approve bill
+icon: CircleCheck
+when: 'row.status == "draft"'
+body: |
+  row.status = "approved";
+  row.flash();
+  notify(row.number + " approved and booked to payables");

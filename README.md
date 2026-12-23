@@ -21,7 +21,7 @@ An ERP that SAP users will recognise, built to be easier to use. It covers sales
 purchasing, inventory, production, finance and HR for a made-up company, Northwind
 Manufacturing, and comes loaded with a year of sample data.
 
-**Live demo: https://sap-vg-admin-129027965449.europe-west2.run.app**
+**Live demo: https://erp.apps.vantage-ui.com**
 
 > The demo has no sign-in, so anyone with the link can read the data and change it. Treat
 > everything in it as sample data.
@@ -62,7 +62,7 @@ shell bar opens it again, at `/about`.
 
 The web admin reports to the vantage-ui.com GA4 property (`G-R3BJYDRX24`, content group
 `demo-erp`), from `web/admin/src/analytics.ts`. The tag loads only when the host is
-`erp.demo.vantage-ui.com`. Everywhere else, localhost and `*.run.app` included, `track()` logs
+`erp.apps.vantage-ui.com`. Everywhere else, localhost included, `track()` logs
 `[ga] name params` to the console and sends nothing. Page views come from GA's enhanced
 measurement, which follows the router's History API changes, so the app sends none itself.
 
@@ -96,12 +96,12 @@ and `action/`.
 
 ## How it fits together
 
-![Vantage UI deploys vantage-server (sap-vg-admin on Cloud Run), which serves the React web admin and the WebSocket API; vantage-server uses SurrealDB, which holds the data and the business rules](docs/architecture.svg)
+![Vantage UI deploys vantage-server (on the demo cluster), which serves the React web admin and the WebSocket API; vantage-server uses SurrealDB, which holds the data and the business rules](docs/architecture.svg)
 
 - **The app** is a Vantage project: tables, pages and actions in YAML, built in Vantage UI by
   its LLM agent. The desktop app runs from the same folder.
-- **In production** it runs on `vantage-server`, the server Vantage UI runs locally, as the
-  Cloud Run service `sap-vg-admin`. It serves the web admin and the WebSocket API it talks to.
+- **In production** it runs on `vantage-server`, the server Vantage UI runs locally, on
+  the Vantage demo cluster. It serves the web admin and the WebSocket API it talks to.
 - **SurrealDB** holds the data and the business rules (document numbers, ledger postings, stock
   moves, guards), so they hold for every client.
 
@@ -112,7 +112,8 @@ and `action/`.
 | `application.yaml` | App settings and profiles: `local` (desktop), `ci` (checks), `prod` (deployed) |
 | `datasource/` | The SurrealDB connection. Its URL comes from `SECRET_SURREAL_URL` |
 | `table/` | Tables, columns, references and rollups |
-| `page/`, `menu/`, `form/`, `view/`, `layout/`, `action/` | Desktop app |
+| `page/`, `menu/`, `form/`, `view/`, `layout/` | Desktop app |
+| `action/` | Scripts behind the buttons, shared by the desktop app and the web admin |
 | `api/admin.yaml` | The API the web admin uses: 28 entities over a WebSocket |
 | `web/admin/` | The web admin (React, Vite, `@vantage-ui/client`) |
 | `tests/` | Schema, seed generator, loader, invariants, DB copy tool, WebSocket probe |
@@ -130,17 +131,16 @@ and `action/`.
 
 ## Deploying
 
-Every push to `main` that touches the app runs `.github/workflows/deploy-admin.yaml`. It
-builds the image from the `Dockerfile` (the API and the built web admin on
-`vantage-server`), pushes it to Artifact Registry and deploys it to the Cloud Run service
-`sap-vg-admin` in `europe-west2`. It then smoke-tests the URL over HTTP and the WebSocket.
-The workflow signs in to Google Cloud through Workload Identity Federation, so the repo
-holds no keys.
+Every push to `main` runs `.github/workflows/deploy.yaml`, which calls
+[vantage-public/deploy](https://github.com/vantage-public/deploy). It builds the image from the
+`Dockerfile` (the API and the built web admin on `vantage-server`) and proposes it as the next
+version in [vantage-public/gitops](https://github.com/vantage-public/gitops). Merging that pull
+request releases it.
 
 Pull requests run `.github/workflows/checks.yaml`. It type-checks and tests the web app and
 lints the workflows. It also starts a throwaway SurrealDB, loads the schema and data, checks
-the business rules, and runs the API on `vantage-server` with the `ci` profile.
+the business rules, runs the API on `vantage-server` with the `ci` profile, and presses the web
+admin's buttons in a browser (`web/admin/e2e/`).
 
-Production data is in SurrealDB Cloud (namespace `erp`, database `erp`). Its connection URL
-is the Secret Manager secret `sap-vg-surreal-url`. `tests/copy_db.py` copied the local data
-there and checked that both copies match.
+Production data is in the cluster's SurrealDB, in a namespace of its own. The cluster passes its
+address and login to the app.

@@ -37,11 +37,4 @@ body:
             let l = #{ entry: row.id, account: r.account, debit: if credit { 0 } else { cents }, credit: if credit { cents } else { 0 } };
             if r.memo != () { l.memo = r.memo; }
             table("journal_line").insert(l);
-        - label: Post entry
-          icon: ClipboardCheck
-          when: 'row.status == "draft"'
-          action: |
-            if !row.balanced { throw "Debits and credits don't match yet"; }
-            row.status = "posted";
-            row.flash();
-            notify(row.number + " posted to the ledger");
+        - post_entry

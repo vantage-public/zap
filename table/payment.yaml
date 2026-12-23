@@ -8,6 +8,6 @@ columns:
   invoice: { type: string, label: Invoice, flags: [mandatory], references: { table: invoice, kind: has_one, name: invoice } }
   invoice.number: { type: string, label: Invoice, flags: [title] }
   invoice.customer.name: { type: string, label: Customer }
-  paid_on: { type: date, label: Received }
+  paid_on: { type: timestamp, label: Received }
   amount: { type: int, label: Amount, flags: [mandatory], unit: { currency: "$", minor_units: true } }
   method: { type: string, label: Method, enum: [bank_transfer, card, cheque, cash] }

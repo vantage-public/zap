@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=./datasource-schema-1.json
-# The profile picks the server: local = composer.yaml's SurrealDB, prod = SurrealDB Cloud (.env / .env.prod).
+# The profile picks the server: local = composer.yaml's SurrealDB, prod = the cluster's (.env / its environment).
 type: surreal-db
 description: Northwind ERP database
 url: ${secret.surreal_url}

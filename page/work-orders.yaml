@@ -30,25 +30,9 @@ body:
           icon: Clock
           navigate: history
           args: { col: '"work_order"', id: row.id, number: row.number }
-        - label: Release to shop floor
-          icon: Play
-          when: 'row.status == "planned"'
-          action: |
-            row.status = "released";
-            row.flash();
-        - label: Start production
-          icon: Hammer
-          when: 'row.status == "released"'
-          action: |
-            row.status = "in_progress";
-            row.flash();
-        - label: Complete
-          icon: ClipboardCheck
-          when: 'row.status == "released" || row.status == "in_progress"'
-          action: |
-            row.status = "done";
-            row.flash();
-            notify(row.number + " complete — materials consumed, finished goods in stock");
+        - release_to_shop_floor
+        - start_production
+        - complete
         - label: Cancel
           icon: Ban
           when: 'row.status == "planned" || row.status == "released"'

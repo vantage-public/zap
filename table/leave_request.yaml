@@ -6,9 +6,9 @@ columns:
   employee: { type: string, label: Employee, flags: [mandatory], references: { table: employee, kind: has_one, name: employee } }
   employee.name: { type: string, label: Employee, flags: [title] }
   kind: { type: string, label: Type, enum: [vacation, sick, personal, parental] }
-  starts_on: { type: date, label: From, flags: [mandatory] }
-  ends_on: { type: date, label: To, flags: [mandatory] }
+  starts_on: { type: timestamp, label: From, flags: [mandatory] }
+  ends_on: { type: timestamp, label: To, flags: [mandatory] }
   days: { type: int, label: Days }
   status: { type: string, label: Status, enum: [pending, approved, rejected] }
-  requested_on: { type: date, label: Requested }
+  requested_on: { type: timestamp, label: Requested }
   note: { type: string, label: Note }

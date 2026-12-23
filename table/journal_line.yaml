@@ -5,7 +5,7 @@ columns:
   id: { type: string, flags: [id] }
   entry: { type: string, label: Entry, flags: [mandatory], references: { table: journal_entry, kind: has_one, name: entry } }
   entry.number: { type: string, label: Entry }
-  entry.posted_on: { type: date, label: Date }
+  entry.posted_on: { type: timestamp, label: Date }
   entry.memo: { type: string, label: Memo }
   account: { type: string, label: Account, flags: [mandatory], references: { table: gl_account, kind: has_one, name: account } }
   account.code: { type: string, label: Account }

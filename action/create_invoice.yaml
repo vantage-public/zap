@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/sales-orders.yaml and the web admin.
+kind: script
+table: sales_order
+label: Create invoice
+icon: FileText
+when: 'row.billing == "to_invoice"'
+body: |
+  table("invoice").insert(#{ customer: row.customer, sales_order: row.id, amount: row.total, status: "issued" });
+  notify("Invoice issued for " + row.number);

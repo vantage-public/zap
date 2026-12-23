@@ -4,7 +4,7 @@ datasource: surrealdb
 title: Revenue and costs by month
 columns:
   id: { type: string, flags: [id] }
-  month: { type: string, flags: [hidden] }
+  month: { type: string }
   label: { type: string, label: Month, flags: [title] }
   series: { type: string, label: Series }
   dollars: { type: int, label: Amount, unit: { currency: "$" } }

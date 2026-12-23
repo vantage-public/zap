@@ -7,10 +7,10 @@ columns:
   number: { type: string, label: PO, flags: [title, searchable] }
   supplier: { type: string, label: Supplier, flags: [mandatory], references: { table: supplier, kind: has_one, name: supplier } }
   supplier.name: { type: string, label: Supplier }
-  order_date: { type: date, label: Ordered }
-  expected_on: { type: date, label: Expected }
+  order_date: { type: timestamp, label: Ordered }
+  expected_on: { type: timestamp, label: Expected }
   # Set by the database when goods are received (po_receive event); kept out of forms.
-  received_on: { type: date, label: Received, flags: [calculated] }
+  received_on: { type: timestamp, label: Received, flags: [calculated] }
   status: { type: string, label: Status, enum: [draft, ordered, received, cancelled] }
   warehouse: { type: string, label: Deliver to, references: { table: warehouse, kind: has_one, name: warehouse } }
   warehouse.name: { type: string, label: Deliver to }

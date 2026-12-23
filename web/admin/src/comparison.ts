@@ -66,7 +66,7 @@ export const COMPARISON: Comparison[] = [
   {
     title: "Serving and deploying it",
     byHand: "Images for the API and the front end, static hosting with deep-link fallback, and a health check that knows the database is up.",
-    vantage: "One 26-line `Dockerfile` on vantage-server, serving the built admin on the API's origin; Cloud Run waits on `/v1/ready`.",
+    vantage: "One 26-line `Dockerfile` on vantage-server, serving the built admin on the API's origin; the cluster waits on `/v1/ready`.",
   },
   {
     title: "Checks on every pull request",

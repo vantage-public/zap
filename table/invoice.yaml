@@ -9,8 +9,8 @@ columns:
   customer.name: { type: string, label: Customer }
   sales_order: { type: string, label: Sales order, references: { table: sales_order, kind: has_one, name: sales_order } }
   sales_order.number: { type: string, label: Sales order }
-  issued_on: { type: date, label: Issued }
-  due_on: { type: date, label: Due }
+  issued_on: { type: timestamp, label: Issued }
+  due_on: { type: timestamp, label: Due }
   amount: { type: int, label: Amount, unit: { currency: "$", minor_units: true } }
   status: { type: string, label: Status, enum: [draft, issued, void] }
   # paid_amount is kept by the database as payments arrive (payments are immutable); the rest derive from it.
@@ -22,7 +22,7 @@ columns:
   days_overdue: { type: int, label: Days overdue,
                   expr: 'surreal::expr("IF status = ''issued'' AND due_on < time::floor(time::now(), 1d) AND amount > paid_amount THEN duration::days(time::floor(time::now(), 1d) - time::floor(due_on, 1d)) ELSE 0 END")' }
   # Sortable copy of the customer's name (a dotted column can't be ordered by).
-  customer_name: { type: string, flags: [hidden], expr: 'surreal::expr("customer.name")' }
+  customer_name: { type: string, expr: 'surreal::expr("customer.name")' }
   deps_last_updated: { type: timestamp, flags: [hidden] }
 references:
   payments: { table: payment, kind: has_many, foreign_key: invoice }

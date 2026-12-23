@@ -13,5 +13,5 @@ columns:
   value: { type: int, label: Value, unit: { currency: "$", minor_units: true } }
   probability: { type: int, label: Probability % }
   weighted: { type: int, label: Weighted, unit: { currency: "$", minor_units: true }, expr: 'surreal::expr("math::round(value * probability / 100)")' }
-  expected_close: { type: date, label: Expected close }
-  created_at: { type: date, label: Created, flags: [hidden] }
+  expected_close: { type: timestamp, label: Expected close }
+  created_at: { type: timestamp, label: Created, flags: [hidden] }

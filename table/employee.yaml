@@ -11,7 +11,7 @@ columns:
   manager.name: { type: string, label: Manager }
   email: { type: string, label: Email, flags: [mandatory, searchable] }
   phone: { type: string, label: Phone }
-  hired_on: { type: date, label: Hired }
+  hired_on: { type: timestamp, label: Hired }
   status: { type: string, label: Status, enum: [active, on_leave, terminated] }
   salary: { type: int, label: Salary, unit: { currency: "$", minor_units: true } }
   years: { type: int, label: Years, expr: 'surreal::expr("math::floor(duration::days(time::now() - hired_on) / 365)")' }

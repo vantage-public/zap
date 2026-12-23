@@ -10,10 +10,10 @@ columns:
   qty: { type: int, label: Qty, flags: [mandatory] }
   warehouse: { type: string, label: Warehouse, references: { table: warehouse, kind: has_one, name: warehouse } }
   warehouse.code: { type: string, label: Warehouse }
-  start_on: { type: date, label: Start }
-  due_on: { type: date, label: Due }
+  start_on: { type: timestamp, label: Start }
+  due_on: { type: timestamp, label: Due }
   # Set by the database when the work order completes (wo_done event); kept out of forms.
-  completed_on: { type: date, label: Completed, flags: [calculated] }
+  completed_on: { type: timestamp, label: Completed, flags: [calculated] }
   status: { type: string, label: Status, enum: [planned, released, in_progress, done, cancelled] }
   material_cost: { type: int, label: Material cost, unit: { currency: "$", minor_units: true },
                    expr: 'surreal::expr("qty * math::sum((SELECT VALUE qty * component.cost_price FROM bom_line WHERE product = $parent.product))")' }

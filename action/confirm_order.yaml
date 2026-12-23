@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/sales-orders.yaml and the web admin.
+kind: script
+table: sales_order
+label: Confirm order
+icon: CircleCheck
+when: 'row.status == "draft"'
+body: |
+  if row.line_count == 0 { fail("Add at least one line first"); }
+  row.status = "confirmed";
+  row.flash();

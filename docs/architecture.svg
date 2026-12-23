@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="372" viewBox="0 0 500 372" role="img" aria-label="Vantage UI with an LLM deploys vantage-server (sap-vg-admin), which serves the React frontend and the WebSocket API; vantage-server uses SurrealDB, which holds the data and the business rules">
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="372" viewBox="0 0 500 372" role="img" aria-label="Vantage UI with an LLM deploys vantage-server (on the demo cluster), which serves the React frontend and the WebSocket API; vantage-server uses SurrealDB, which holds the data and the business rules">
   <style>
     .t { font-family: "Balsamiq Sans", "Comic Neue", "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive; text-anchor: middle; }
     .h { font-size: 20px; font-weight: 700; fill: #f2f0ea; }
@@ -27,7 +27,7 @@
   <path class="ink" d="M31.1 142.1 Q160.6 139.9 288.9 141.4 Q293.2 180.0 289.8 217.2 Q161.0 219.9 29.7 217.6 Q27.4 181.1 30.0 141.2 Z"/>
   <path class="ink2" d="M32.8 144.5 Q159.7 141.8 286.6 145.1 Q290.3 179.3 288.0 214.9 Q160.9 218.3 33.3 215.0 Q30.0 180.5 34.1 144.7 Z"/>
   <text class="t h" x="160" y="177">vantage-server</text>
-  <text class="t s" x="160" y="198">sap-vg-admin, Cloud Run</text>
+  <text class="t s" x="160" y="198">on the demo cluster</text>
 
   <path class="ink" d="M95 226 Q93.7 239.5 90 256"/>
   <path class="ink" d="M86.4 243.5 L90 256 L98.6 246.2"/>
