@@ -4,7 +4,7 @@
 // Anywhere else (localhost, *.run.app, e2e runs) nothing loads and track() logs to the console.
 
 export const GA_ID = "G-R3BJYDRX24";
-export const GA_HOST = "erp.demo.vantage-ui.com";
+export const GA_HOST = "erp.apps.vantage-ui.com";
 
 type Params = Record<string, string | number | boolean>;
 type Gtag = (...args: unknown[]) => void;

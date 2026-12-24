@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SERVER_IMAGE: romaninsh/vantage-server:1.12.3
+  SERVER_IMAGE: romaninsh/vantage-server:1.21.5
 
 jobs:
   web:
@@ -107,6 +107,16 @@ jobs:
         run: |
           curl -fsS "$API/" | grep -q 'id="root"'
           node tests/ws_probe.mjs "$API"
+
+      # Every screen, and every button that changes data: the database is thrown away after the job.
+      - name: Browser tests
+        working-directory: web/admin
+        env:
+          VANTAGE_URL: http://127.0.0.1:8090
+          VANTAGE_WRITES: "1"
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
 
       - name: Server log on failure
         if: failure()

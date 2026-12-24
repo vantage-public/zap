@@ -48,6 +48,7 @@ entities:
     params:
       columns: [number, customer, customer.name, customer_name, customer_ref, order_date, requested_on, shipped_on, status, warehouse, warehouse.name, sales_rep, sales_rep.name, total, line_count, billing]
       filter: [status, customer, billing, sales_rep, number]
+      row_actions: [confirm_order, ship_order, create_invoice]
       default_sort: -order_date
   - name: sales_order_lines
     observe: sales_order_line
@@ -59,6 +60,7 @@ entities:
     params:
       columns: [number, customer, customer.name, customer_name, sales_order, sales_order.number, issued_on, due_on, amount, status, paid, outstanding, state, days_overdue]
       filter: [state, status, customer, sales_order]
+      row_actions: [issue_invoice]
       default_sort: -issued_on
   - name: payments
     observe: payment
@@ -81,6 +83,7 @@ entities:
     params:
       columns: [number, supplier, supplier.name, order_date, expected_on, received_on, status, warehouse, warehouse.name, buyer, buyer.name, total, line_count, late]
       filter: [status, supplier, late]
+      row_actions: [send_to_supplier, receive_goods, enter_supplier_bill]
       default_sort: -order_date
   - name: purchase_order_lines
     observe: purchase_order_line
@@ -92,6 +95,7 @@ entities:
     params:
       columns: [number, supplier, supplier.name, supplier_ref, purchase_order, purchase_order.number, received_on, due_on, amount, status, paid, outstanding, state]
       filter: [state, status, supplier, purchase_order]
+      row_actions: [approve_bill]
       default_sort: due_on
   - name: bill_payments
     observe: bill_payment
@@ -130,6 +134,7 @@ entities:
     params:
       columns: [number, product, product.name, qty, warehouse, start_on, due_on, completed_on, status, material_cost, late]
       filter: [status, product, late]
+      row_actions: [release_to_shop_floor, start_production, complete]
       default_sort: due_on
 
   # ── Finance ──
@@ -143,6 +148,7 @@ entities:
     params:
       columns: [number, posted_on, memo, source, status, total_debit, total_credit, balanced]
       filter: [status, source]
+      row_actions: [post_entry]
       default_sort: -number
   - name: journal_lines
     observe: journal_line
@@ -170,6 +176,7 @@ entities:
     params:
       columns: [employee, employee.name, kind, starts_on, ends_on, days, status, requested_on, note]
       filter: [status, employee]
+      row_actions: [approve, reject]
       default_sort: -starts_on
 
   # ── Change history (written by the audit log; read-only) ──

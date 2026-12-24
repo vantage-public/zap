@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/sales-orders.yaml and the web admin.
+kind: script
+table: sales_order
+label: Ship order
+icon: Truck
+when: 'row.status == "confirmed"'
+body: |
+  if row.line_count == 0 { fail("This order has no lines"); }
+  row.status = "shipped";
+  row.flash();
+  notify(row.number + " shipped — stock issued and cost of goods booked");

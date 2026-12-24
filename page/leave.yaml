@@ -22,15 +22,5 @@ body:
         requested_on: { label: Requested }
         note: { label: Note }
       row_actions:
-        - label: Approve
-          icon: Check
-          when: 'row.status == "pending"'
-          action: |
-            row.status = "approved";
-            row.flash();
-        - label: Reject
-          icon: X
-          when: 'row.status == "pending"'
-          action: |
-            row.status = "rejected";
-            row.flash();
+        - approve
+        - reject

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/work-orders.yaml and the web admin.
+kind: script
+table: work_order
+label: Complete
+icon: ClipboardCheck
+when: 'row.status == "released" || row.status == "in_progress"'
+body: |
+  row.status = "done";
+  row.flash();
+  notify(row.number + " complete — materials consumed, finished goods in stock");

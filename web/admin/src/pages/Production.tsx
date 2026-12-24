@@ -67,7 +67,7 @@ const WorkOrderDrawer = observer(({ w, onClose }: { w: WorkOrders; onClose: () =
         {bom.map((b) => <BomRow key={b.id} need={(b.qty ?? 0) * (w.qty ?? 0)} id={b.component.id ?? ""} name={b["component.name"]} uom={b["component.uom"]} />)}
       </tbody></table>
       <div className="row" style={{ marginTop: 20, justifyContent: "flex-end" }}>
-        {can("cancel") && <button className="btn danger" disabled={busy} onClick={() => act(() => w.patch({ status: "cancelled" }), `${w.number} cancelled`)}>Cancel</button>}
+        {(w.status === "planned" || w.status === "released") && <button className="btn danger" disabled={busy} onClick={() => act(() => w.patch({ status: "cancelled" }), `${w.number} cancelled`)}>Cancel</button>}
         {can("release_to_shop_floor") && <button className="btn primary" disabled={busy} onClick={() => act(() => w.release_to_shop_floor(), `${w.number} released`)}>Release</button>}
         {can("start_production") && <button className="btn primary" disabled={busy} onClick={() => act(() => w.start_production(), `${w.number} started`)}>Start</button>}
         {can("complete") && <button className="btn primary" disabled={busy} onClick={() => act(() => w.complete(), `${w.number} complete — finished goods in stock`)}>Confirm completion</button>}

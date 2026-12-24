@@ -1,6 +1,6 @@
 // Opens a few entities of the web admin's API over the WebSocket and fails unless each returns rows.
 // usage: node tests/ws_probe.mjs <base URL>      (Node 22+: global WebSocket)
-// Used by the PR checks (against the CI stack) and the deploy's smoke check (against Cloud Run).
+// Used by the PR checks (against the CI stack); point it at any deployed address too.
 const base = process.argv[2];
 if (!base) { console.error("usage: node tests/ws_probe.mjs <base URL>"); process.exit(2); }
 const probes = [

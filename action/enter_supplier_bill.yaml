@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/purchase-orders.yaml and the web admin.
+kind: script
+table: purchase_order
+label: Enter supplier bill
+icon: Receipt
+when: 'row.status == "received"'
+body: |
+  if table("bill").where("purchase_order", row.id).count() > 0 { fail("A bill already exists for " + row.number); }
+  table("bill").insert(#{ supplier: row.supplier, purchase_order: row.id, amount: row.total, status: "draft" });
+  notify("Draft bill created for " + row.number + " — approve it on Supplier bills");

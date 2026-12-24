@@ -29,13 +29,7 @@ body:
           icon: Clock
           navigate: history
           args: { col: '"bill"', id: row.id, number: row.number }
-        - label: Approve bill
-          icon: CircleCheck
-          when: 'row.status == "draft"'
-          action: |
-            row.status = "approved";
-            row.flash();
-            notify(row.number + " approved and booked to payables");
+        - approve_bill
         - label: Pay bill
           icon: Banknote
           when: 'row.status == "approved" && row.outstanding > 0'

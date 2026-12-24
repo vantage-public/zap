@@ -25,7 +25,7 @@ test("track() off the production host logs and loads nothing", async () => {
 });
 
 test("track() on the production host loads gtag once and sends the event", async () => {
-  const { track, GA_ID } = await load("erp.demo.vantage-ui.com");
+  const { track, GA_ID } = await load("erp.apps.vantage-ui.com");
   track("about_open", { trigger: "link" });
   track("outbound_click", { link_url: "https://vantage-ui.com/download/" });
   expect(append).toHaveBeenCalledTimes(1);

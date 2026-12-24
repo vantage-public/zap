@@ -44,27 +44,9 @@ body:
             if r.unit_price != () { line.unit_price = (r.unit_price * 100.0).round().to_int(); }
             table("sales_order_line").insert(line);
             notify("Line added to " + row.number);
-        - label: Confirm order
-          icon: CircleCheck
-          when: 'row.status == "draft"'
-          action: |
-            if row.line_count == 0 { throw "Add at least one line first"; }
-            row.status = "confirmed";
-            row.flash();
-        - label: Ship order
-          icon: Truck
-          when: 'row.status == "confirmed"'
-          action: |
-            if row.line_count == 0 { throw "This order has no lines"; }
-            row.status = "shipped";
-            row.flash();
-            notify(row.number + " shipped — stock issued and cost of goods booked");
-        - label: Create invoice
-          icon: FileText
-          when: 'row.billing == "to_invoice"'
-          action: |
-            table("invoice").insert(#{ customer: row.customer, sales_order: row.id, amount: row.total, status: "issued" });
-            notify("Invoice issued for " + row.number);
+        - confirm_order
+        - ship_order
+        - create_invoice
         - label: Cancel order
           icon: Ban
           when: 'row.status == "draft" || row.status == "confirmed"'

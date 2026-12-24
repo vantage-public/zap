@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/leave.yaml and the web admin.
+kind: script
+table: leave_request
+label: Approve
+icon: Check
+when: 'row.status == "pending"'
+body: |
+  row.status = "approved";
+  row.flash();

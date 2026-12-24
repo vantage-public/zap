@@ -21,9 +21,9 @@ columns:
   supplier: { type: string, flags: [hidden], references: supplier }
   product: { type: string, flags: [hidden], references: product }
   employee: { type: string, flags: [hidden], references: employee }
-  sales_order: { type: string, flags: [hidden], references: sales_order }
-  purchase_order: { type: string, flags: [hidden], references: purchase_order }
-  invoice: { type: string, flags: [hidden], references: invoice }
+  sales_order: { type: string, references: sales_order }
+  purchase_order: { type: string, references: purchase_order }
+  invoice: { type: string, references: invoice }
   bill: { type: string, flags: [hidden], references: bill }
   journal_entry: { type: string, flags: [hidden], references: journal_entry }
   work_order: { type: string, flags: [hidden], references: work_order }

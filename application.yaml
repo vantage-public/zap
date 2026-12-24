@@ -1,7 +1,7 @@
 home: cockpit
 
 # local: this Mac (SurrealDB from composer.yaml). ci: the pull-request checks (a throwaway SurrealDB).
-# prod: the deployed web admin (SurrealDB Cloud; Cloud Run passes the values as environment variables).
+# prod: the deployed web admin (the cluster passes the values as environment variables).
 # Each env file sets SECRET_SURREAL_URL, SURREAL_NS and SURREAL_DB; none is in git or the image.
 profiles:
   local: { env_file: .env }

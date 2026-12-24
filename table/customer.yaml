@@ -15,7 +15,7 @@ columns:
   sales_rep.name: { type: string, label: Account manager }
   payment_terms: { type: int, label: Terms (days), enum: [0, 15, 30, 45, 60] }
   credit_limit: { type: int, label: Credit limit, unit: { currency: "$", minor_units: true } }
-  since: { type: date, label: Customer since }
+  since: { type: timestamp, label: Customer since }
   revenue: { type: int, label: Revenue (12 mo), unit: { currency: "$", minor_units: true },
              expr: 'surreal::expr("math::sum(<~invoice[WHERE status = ''issued'' AND issued_on > time::now() - 365d].amount)")' }
   open_balance: { type: int, label: Open balance, unit: { currency: "$", minor_units: true },

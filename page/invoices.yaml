@@ -30,13 +30,7 @@ body:
           icon: Clock
           navigate: history
           args: { col: '"invoice"', id: row.id, number: row.number }
-        - label: Issue invoice
-          icon: Send
-          when: 'row.status == "draft"'
-          action: |
-            row.status = "issued";
-            row.flash();
-            notify(row.number + " issued and booked to receivables");
+        - issue_invoice
         - label: Record payment
           icon: Banknote
           when: 'row.status == "issued" && row.outstanding > 0'

@@ -5,7 +5,7 @@ title: Receivables aging
 columns:
   id: { type: string, flags: [id] }
   bucket: { type: string, label: Age, flags: [title] }
-  ord: { type: int, flags: [hidden] }
+  ord: { type: int }
   dollars: { type: int, label: Outstanding, unit: { currency: "$" } }
   display: { type: string, label: Outstanding }
   invoices: { type: int, label: Invoices }

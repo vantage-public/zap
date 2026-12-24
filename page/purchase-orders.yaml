@@ -40,27 +40,9 @@ body:
             if r.unit_cost != () { line.unit_cost = (r.unit_cost * 100.0).round().to_int(); }
             table("purchase_order_line").insert(line);
             notify("Line added to " + row.number);
-        - label: Send to supplier
-          icon: Send
-          when: 'row.status == "draft"'
-          action: |
-            if row.line_count == 0 { throw "Add at least one line first"; }
-            row.status = "ordered";
-            row.flash();
-        - label: Receive goods
-          icon: ClipboardCheck
-          when: 'row.status == "ordered"'
-          action: |
-            row.status = "received";
-            row.flash();
-            notify(row.number + " received into stock");
-        - label: Enter supplier bill
-          icon: Receipt
-          when: 'row.status == "received"'
-          action: |
-            if table("bill").where("purchase_order", row.id).count() > 0 { throw "A bill already exists for " + row.number; }
-            table("bill").insert(#{ supplier: row.supplier, purchase_order: row.id, amount: row.total, status: "draft" });
-            notify("Draft bill created for " + row.number + " — approve it on Supplier bills");
+        - send_to_supplier
+        - receive_goods
+        - enter_supplier_bill
         - label: Cancel order
           icon: Ban
           when: 'row.status == "draft" || row.status == "ordered"'

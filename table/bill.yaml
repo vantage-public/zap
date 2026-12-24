@@ -10,8 +10,8 @@ columns:
   supplier_ref: { type: string, label: Supplier invoice no., flags: [searchable] }
   purchase_order: { type: string, label: PO, references: { table: purchase_order, kind: has_one, name: purchase_order } }
   purchase_order.number: { type: string, label: PO }
-  received_on: { type: date, label: Received }
-  due_on: { type: date, label: Due }
+  received_on: { type: timestamp, label: Received }
+  due_on: { type: timestamp, label: Due }
   amount: { type: int, label: Amount, unit: { currency: "$", minor_units: true } }
   status: { type: string, label: Status, enum: [draft, approved, void] }
   # paid_amount is kept by the database as payments go out (payments are immutable); the rest derive from it.

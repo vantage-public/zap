@@ -5,7 +5,7 @@ title: Journal entries
 columns:
   id: { type: string, flags: [id] }
   number: { type: string, label: Entry, flags: [title, searchable] }
-  posted_on: { type: date, label: Date }
+  posted_on: { type: timestamp, label: Date }
   memo: { type: string, label: Memo, flags: [mandatory, searchable] }
   source: { type: string, label: Source, enum: [manual, sales, purchasing, inventory, payroll, opening] }
   status: { type: string, label: Status, enum: [draft, posted] }

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=./action-schema-1.json
+# Used by the desktop's page/purchase-orders.yaml and the web admin.
+kind: script
+table: purchase_order
+label: Receive goods
+icon: ClipboardCheck
+when: 'row.status == "ordered"'
+body: |
+  row.status = "received";
+  row.flash();
+  notify(row.number + " received into stock");
